@@ -31,7 +31,7 @@ const SAMPLE = "여기에 300자 정도의 글이 들어갑니다. 그림에 대
    ※ 빠진 번호(6, 7, 11 등)는 그냥 적지 않으면 돼요. 나중에 제출되면 한 줄만 추가하세요.
    ------------------------------------------------------------ */
 const WORKS = [
-  {no:1, title:"현결", text:"오늘도 수고했어. 밥, 목욕, 아니면…", author:"문한결, 현태정"},
+  {no:1, title:"작품 01", text:SAMPLE, author:""},
   {no:2, title:"작품 02", text:SAMPLE, author:""},
   {no:3, title:"작품 03", text:SAMPLE, author:""},
   {no:4, title:"작품 04", text:SAMPLE, author:""},

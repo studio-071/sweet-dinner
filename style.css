@@ -24,7 +24,7 @@ body{--fb:'Gowun Batang','Batang',Georgia,serif}
 .frame{position:relative;width:min(100%,600px);margin:30px auto 0;background:#fff;display:grid;place-items:center;overflow:hidden}
 .frame img{width:100%;height:100%;object-fit:contain;padding:6%}
 .ph{text-align:center;color:var(--ac);line-height:1.6;padding:20px}.ph b{display:block;font-size:48px;font-weight:400}
-[data-d="1"] .frame{aspect-ratio:5/6;border-radius:50%;border:3px solid var(--ac);width:min(86%,600px)}
+[data-d="1"] .frame{aspect-ratio:5/6;border-radius:50%;border:3px solid var(--ac);outline:8px dotted var(--ac);outline-offset:7px;width:min(86%,600px)}
 .hint{color:var(--ac);margin:16px 0 0;font-size:clamp(16px,2.4vw,20px);text-align:center}
 .lines{white-space:pre-line;text-align:center;color:var(--mut);line-height:1.7;margin:10px 0 0;font-size:clamp(15px,2.2vw,18px)}
 h2{font-family:var(--fd);font-weight:400;font-size:clamp(32px,6vw,56px);margin:6px 0 4px;text-align:center;color:var(--ink);line-height:1.15}
@@ -52,9 +52,5 @@ h2{font-family:var(--fd);font-weight:400;font-size:clamp(32px,6vw,56px);margin:6
 :focus-visible{outline:3px solid #ff8fa6;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* 액자: 하트 링 + 그림 페이지 배경 */
-.fw{position:relative;width:min(86%,600px);margin:30px auto 0}
-.fw .frame{width:100%;margin:0}
-.artgrid .fw{margin:0 auto}
-.ring{position:absolute;left:-5%;top:-5%;width:110%;height:110%;pointer-events:none;overflow:visible;fill:var(--ac)}
+/* 그림 페이지 배경 */
 #aImg{background:#fff url("images/frame-bg.webp") center/cover no-repeat}
