@@ -6,10 +6,26 @@ const heart='<svg class="heart" viewBox="0 0 100 90"><use href="#h"/></svg>';
 const EXTS=["png","jpg","jpeg","webp","PNG","JPG","JPEG","WEBP"];
 const srcsOf=w=>w.img?[w.img]:["images/",""].flatMap(d=>EXTS.map(e=>`${d}work${pad(w.no)}.${e}`));
 
-/* 원 안에 그림 전체가 잘리지 않고 들어가도록 크기를 맞춰요 (세로·가로·정사각 모두) */
+/* 원 안에 그림이 잘리지 않으면서 최대한 크게: 투명 PNG는 실제로 그려진 부분 기준으로 맞춰요 */
 function fitCircle(im){
-  const a=im.naturalWidth/im.naturalHeight,d=Math.sqrt(1+a*a),k=0.96;
-  im.style.width=(a/d*k*100)+"%";im.style.height=(1/d*k*100)+"%";
+  const w=im.naturalWidth,h=im.naturalHeight,k=0.97;
+  let cx=w/2,cy=h/2,r=Math.hypot(w,h)/2;              // 기본: 그림 전체 사각형이 원에 들어가는 크기
+  try{
+    const s=Math.min(1,240/Math.max(w,h)),cw=Math.max(1,Math.round(w*s)),ch=Math.max(1,Math.round(h*s));
+    const cv=document.createElement("canvas");cv.width=cw;cv.height=ch;
+    const g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,cw,ch);
+    const d=g.getImageData(0,0,cw,ch).data;
+    let x0=cw,y0=ch,x1=-1,y1=-1;
+    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(d[(y*cw+x)*4+3]>24){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    if(x1>=0){
+      const mx=(x0+x1+1)/2,my=(y0+y1+1)/2;let m=0;
+      for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(d[(y*cw+x)*4+3]>24){const q=(x+.5-mx)**2+(y+.5-my)**2;if(q>m)m=q}
+      cx=mx/s;cy=my/s;r=Math.max(Math.sqrt(m)/s,1);
+    }
+  }catch(e){}
+  const f=50*k/r;                                       // 프레임 폭 100 기준으로 환산한 배율
+  im.style.width=(w*f)+"%";im.style.height=(h*f)+"%";
+  im.style.left=(50-cx*f)+"%";im.style.top=(50-cy*f)+"%";
 }
 function setPic(el,srcs,alt,lab,fit){
   const ph=lab?`<div class="ph"><b>🍰</b>${esc(lab)}</div>`:"";
