@@ -44,7 +44,7 @@ function renderArt(){
   $("#aS").textContent="ORDER No."+pad(w.no)+(w.author?" · "+w.author:"");
   $("#nT").textContent="No."+pad(w.no)+" ♥ "+w.title;
   $("#aX").textContent=w.text;
-  setPic($("#aImg"),srcsOf(w),w.title,"",true);
+  setPic($("#aImg"),srcsOf(w),w.title,"",false);
   document.title=w.title+" · "+SITE.logo1+" "+SITE.logo2;
 }
 function tile(w){return `<button class="tile" data-go="art-${w.no}">${heart}<span>${esc(w.title)}</span><u></u><i>No.${pad(w.no)}</i></button>`}
