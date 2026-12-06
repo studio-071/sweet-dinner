@@ -53,4 +53,5 @@ h2{font-family:var(--fd);font-weight:400;font-size:clamp(32px,6vw,56px);margin:6
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* 그림 페이지 배경 */
-#aImg{background:#fff url("images/frame-bg.webp") center/cover no-repeat}
+#aImg{aspect-ratio:1;width:min(94%,640px);background:#fff url("images/frame-bg.webp") center/cover no-repeat}
+#aImg img{padding:0;object-fit:contain}

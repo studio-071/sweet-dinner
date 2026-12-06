@@ -3,14 +3,21 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const W=[...WORKS].sort((a,b)=>a.no-b.no);           // 번호순 정렬
 const byNo=Object.fromEntries(W.map(w=>[w.no,w]));
 const heart='<svg class="heart" viewBox="0 0 100 90"><use href="#h"/></svg>';
-const srcsOf=w=>w.img?[w.img]:["images/",""].flatMap(d=>["png","jpg","jpeg","webp"].map(e=>`${d}work${pad(w.no)}.${e}`));
+const EXTS=["png","jpg","jpeg","webp","PNG","JPG","JPEG","WEBP"];
+const srcsOf=w=>w.img?[w.img]:["images/",""].flatMap(d=>EXTS.map(e=>`${d}work${pad(w.no)}.${e}`));
 
-function setPic(el,srcs,alt,lab){
+/* 원 안에 그림 전체가 잘리지 않고 들어가도록 크기를 맞춰요 (세로·가로·정사각 모두) */
+function fitCircle(im){
+  const a=im.naturalWidth/im.naturalHeight,d=Math.sqrt(1+a*a),k=0.96;
+  im.style.width=(a/d*k*100)+"%";im.style.height=(1/d*k*100)+"%";
+}
+function setPic(el,srcs,alt,lab,fit){
   const ph=lab?`<div class="ph"><b>🍰</b>${esc(lab)}</div>`:"";
   srcs=[].concat(srcs||[]).filter(Boolean);
   if(!srcs.length){el.innerHTML=ph;return}
   const im=new Image();im.alt=alt;el.innerHTML="";el.append(im);let i=0;
   im.onerror=()=>{if(el.firstChild!==im)return;if(++i<srcs.length)im.src=srcs[i];else el.innerHTML=ph};
+  if(fit)im.onload=()=>fitCircle(im);
   im.src=srcs[0];
 }
 let cur=W.length?W[0].no:0;
@@ -20,7 +27,7 @@ function renderArt(){
   $("#aS").textContent="ORDER No."+pad(w.no)+(w.author?" · "+w.author:"");
   $("#nT").textContent="No."+pad(w.no)+" ♥ "+w.title;
   $("#aX").textContent=w.text;
-  setPic($("#aImg"),srcsOf(w),w.title,"");
+  setPic($("#aImg"),srcsOf(w),w.title,"",true);
   document.title=w.title+" · "+SITE.logo1+" "+SITE.logo2;
 }
 function tile(w){return `<button class="tile" data-go="art-${w.no}">${heart}<span>${esc(w.title)}</span><u></u><i>No.${pad(w.no)}</i></button>`}
