@@ -13,7 +13,7 @@ const SITE = {
   "footer": [
     "SWEET DINNER",
     "저녁식사 테마",
-    "글/그림 이름"
+    "글/그림"
   ],
   "mainImage": "images/cake.webp",
   "menuTitle": "TODAY’S MENU",
