@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SWEET DINNER</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B0%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Gowun+Batang:wght@400;700&family=Jua&family=Playfair+Display:ital,wght@0,700;0,900;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-d="1">
+<svg width="0" height="0" style="position:absolute"><symbol id="h" viewBox="0 0 100 90"><path d="M50 88C20 62 4 46 4 28 4 14 14 4 28 4c10 0 18 5 22 13C54 9 62 4 72 4c14 0 24 10 24 24 0 18-16 34-46 60z"/></symbol></svg>
+<div class="wrap"><div class="card">
+<section class="view on" id="v-open" aria-label="오프닝">
+  <div class="tab"><svg class="heart" viewBox="0 0 100 90"><use href="#h"/></svg></div>
+  <div class="bowA"><img src="images/ribbon-red.webp" alt=""></div>
+  <button class="logo" id="logo" aria-label="입장하기"><span id="l1"></span><span id="l2"></span></button>
+  <div class="frame" id="mainImg"></div>
+  <div class="bowB"><img src="images/bow-dark.webp" alt=""></div>
+  <p class="hint" id="hint"></p>
+  <p class="lines" id="lines"></p>
+</section>
+<section class="view" id="v-menu" aria-label="작품 목록">
+  <h2 id="menuT"></h2><p class="sub" id="menuS"></p>
+  <div id="menu"></div>
+  <div class="nav"><button class="btn g" data-go="">← 입구로</button></div>
+</section>
+<section class="view" id="v-art" aria-label="작품">
+  <h2 id="aT"></h2><p class="sub" id="aS"></p>
+  <div class="artgrid">
+    <div class="frame" id="aImg"></div>
+    <div class="note"><h3 id="nT"></h3><p id="aX"></p><div class="ty">Thank you ♥ 또 오세요</div></div>
+  </div>
+  <div class="nav"><button class="btn g" id="prev">← 이전</button><button class="btn" data-go="menu">메뉴판으로</button><button class="btn g" id="next">다음 →</button></div>
+</section>
+</div></div>
+<footer class="band"><span id="f0"></span><span id="f1"></span><span id="f2"></span></footer>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
